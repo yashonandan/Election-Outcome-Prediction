@@ -1,0 +1,744 @@
+/* ═══════════════════════════════════════════════════════
+   VOTECAST — Professional Electoral Analytics Suite
+   UI/UX Design System (Light Theme with Dark Sidebar)
+   ═══════════════════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap');
+
+/* ── Design Tokens ── */
+:root {
+    --indigo: #4f46e5;
+    --purple: #7c3aed;
+    --teal: #0d9488;
+    --emerald: #059669;
+    --amber: #d97706;
+    --rose: #db2777;
+    --slate-50: #f8fafc;
+    --slate-100: #f1f5f9;
+    --slate-200: #e2e8f0;
+    --slate-500: #64748b;
+    --slate-600: #475569;
+    --slate-700: #334155;
+    --slate-800: #1e293b;
+    --slate-900: #0f172a;
+    
+    --radius-lg: 16px;
+    --radius-md: 12px;
+    --radius-sm: 8px;
+    
+    --shadow-card: 0 4px 20px rgba(99, 102, 241, 0.05), 0 1px 3px rgba(0, 0, 0, 0.02);
+    --shadow-hover: 0 12px 30px rgba(99, 102, 241, 0.12), 0 4px 8px rgba(0, 0, 0, 0.04);
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── Global App Reset ── */
+.stApp {
+    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 50%, #eef2ff 100%) !important;
+    font-family: 'Poppins', sans-serif !important;
+}
+
+/* Background decorative ambient glow orbs */
+.stApp::before {
+    content: "";
+    position: fixed;
+    top: -10%;
+    left: -10%;
+    width: 50%;
+    height: 50%;
+    background: radial-gradient(circle, rgba(99, 102, 241, 0.04) 0%, transparent 70%);
+    z-index: -1;
+    pointer-events: none;
+}
+.stApp::after {
+    content: "";
+    position: fixed;
+    bottom: -10%;
+    right: -10%;
+    width: 60%;
+    height: 60%;
+    background: radial-gradient(circle, rgba(20, 184, 166, 0.03) 0%, transparent 70%);
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* ── Sidebar (Dark Premium Theme) ── */
+section[data-testid="stSidebar"] {
+    background: rgba(15, 23, 42, 0.95) !important;
+    backdrop-filter: blur(20px) !important;
+    -webkit-backdrop-filter: blur(20px) !important;
+    border-right: 1px solid rgba(255, 255, 255, 0.05) !important;
+    box-shadow: 4px 0 24px rgba(0, 0, 0, 0.15) !important;
+    font-family: 'Poppins', sans-serif !important;
+}
+section[data-testid="stSidebar"] * {
+    color: #94a3b8 !important;
+}
+
+/* Sidebar User Content Padding & Flex Box */
+section[data-testid="stSidebar"] [data-testid="stSidebarUserContent"] {
+    padding: 1.5rem 1rem !important;
+}
+
+/* Hide Streamlit default Navigation title */
+section[data-testid="stSidebar"] [data-testid="stWidgetLabel"] {
+    display: none !important;
+}
+
+/* Ensure the parent containers of the radio group take up full width */
+section[data-testid="stSidebar"] div:has(> div[role="radiogroup"]),
+section[data-testid="stSidebar"] div[role="radiogroup"] {
+    width: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+}
+
+/* Customize Radio Option Labels to span full width and center content */
+section[data-testid="stSidebar"] div[role="radiogroup"] label {
+    display: flex !important;
+    flex-direction: row !important;
+    justify-content: flex-start !important;
+    align-items: center !important;
+    width: 100% !important;
+    padding: 0.75rem 1.25rem !important;
+    border-radius: 12px !important;
+    background: rgba(255, 255, 255, 0.02) !important;
+    border: 1px solid rgba(255, 255, 255, 0.04) !important;
+    border-left: 4px solid transparent !important;
+    cursor: pointer !important;
+    transition: var(--transition) !important;
+    margin-bottom: 0px !important;
+}
+
+/* Hide default Radio dots */
+section[data-testid="stSidebar"] div[role="radiogroup"] label > div:first-child,
+section[data-testid="stSidebar"] div[role="radiogroup"] label [data-testid="stMarker"] {
+    display: none !important;
+}
+
+/* Align inner markdown content */
+section[data-testid="stSidebar"] div[role="radiogroup"] label [data-testid="stMarkdownContainer"] {
+    display: inline-block !important;
+    width: auto !important;
+    text-align: left !important;
+}
+section[data-testid="stSidebar"] div[role="radiogroup"] label p {
+    margin: 0 !important;
+    display: inline !important;
+    text-align: left !important;
+}
+
+/* Radio Option Hover state */
+section[data-testid="stSidebar"] div[role="radiogroup"] label:hover {
+    background: rgba(255, 255, 255, 0.06) !important;
+    border-color: rgba(255, 255, 255, 0.08) !important;
+    transform: scale(1.02) !important;
+}
+section[data-testid="stSidebar"] div[role="radiogroup"] label:hover * {
+    color: #f8fafc !important;
+}
+
+/* Radio Option Selected state */
+section[data-testid="stSidebar"] div[role="radiogroup"] [aria-checked="true"] + label,
+section[data-testid="stSidebar"] div[role="radiogroup"] label[data-checked="true"] {
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.2) 0%, rgba(139, 92, 246, 0.12) 100%) !important;
+    border: 1px solid rgba(99, 102, 241, 0.35) !important;
+    border-left: 4px solid #818cf8 !important;
+    box-shadow: 0 4px 15px rgba(99, 102, 241, 0.15) !important;
+}
+section[data-testid="stSidebar"] div[role="radiogroup"] [aria-checked="true"] + label *,
+section[data-testid="stSidebar"] div[role="radiogroup"] label[data-checked="true"] * {
+    color: #fff !important;
+    font-weight: 600 !important;
+}
+
+/* Vector SVG Icon - Overview (Home) */
+section[data-testid="stSidebar"] div[role="radiogroup"] > label:nth-of-type(1)::before {
+    content: "";
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    margin-right: 12px;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="%2364748b"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l9-9 9 9M5 10v10a1 1 0 001 1h3m10-11v11a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>');
+    background-size: contain;
+    background-repeat: no-repeat;
+    transition: var(--transition);
+}
+section[data-testid="stSidebar"] div[role="radiogroup"] > label:nth-of-type(1):hover::before {
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="%23cbd5e1"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l9-9 9 9M5 10v10a1 1 0 001 1h3m10-11v11a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>');
+}
+section[data-testid="stSidebar"] div[role="radiogroup"] > label:nth-of-type(1)[data-checked="true"]::before,
+section[data-testid="stSidebar"] div[role="radiogroup"] > label:nth-of-type(1)[aria-checked="true"]::before,
+section[data-testid="stSidebar"] div[role="radiogroup"] [aria-checked="true"] + label:nth-of-type(1)::before {
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="%23818cf8"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l9-9 9 9M5 10v10a1 1 0 001 1h3m10-11v11a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>');
+}
+
+/* Vector SVG Icon - Dataset Analysis (Pie Chart) */
+section[data-testid="stSidebar"] div[role="radiogroup"] > label:nth-of-type(2)::before {
+    content: "";
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    margin-right: 12px;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="%2364748b"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 3.055A9.003 9.003 0 1020.945 13H11V3.055z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z"/></svg>');
+    background-size: contain;
+    background-repeat: no-repeat;
+    transition: var(--transition);
+}
+section[data-testid="stSidebar"] div[role="radiogroup"] > label:nth-of-type(2):hover::before {
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="%23cbd5e1"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 3.055A9.003 9.003 0 1020.945 13H11V3.055z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z"/></svg>');
+}
+section[data-testid="stSidebar"] div[role="radiogroup"] > label:nth-of-type(2)[data-checked="true"]::before,
+section[data-testid="stSidebar"] div[role="radiogroup"] > [aria-checked="true"] + label:nth-of-type(2)::before {
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="%23818cf8"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 3.055A9.003 9.003 0 1020.945 13H11V3.055z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z"/></svg>');
+}
+
+/* Vector SVG Icon - Winner Prediction (Clipboard Checklist) */
+section[data-testid="stSidebar"] div[role="radiogroup"] > label:nth-of-type(3)::before {
+    content: "";
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    margin-right: 12px;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="%2364748b"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/></svg>');
+    background-size: contain;
+    background-repeat: no-repeat;
+    transition: var(--transition);
+}
+section[data-testid="stSidebar"] div[role="radiogroup"] > label:nth-of-type(3):hover::before {
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="%23cbd5e1"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/></svg>');
+}
+section[data-testid="stSidebar"] div[role="radiogroup"] > label:nth-of-type(3)[data-checked="true"]::before,
+section[data-testid="stSidebar"] div[role="radiogroup"] > [aria-checked="true"] + label:nth-of-type(3)::before {
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="%23818cf8"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/></svg>');
+}
+
+/* Vector SVG Icon - Model Performance (Bar Chart) */
+section[data-testid="stSidebar"] div[role="radiogroup"] > label:nth-of-type(4)::before {
+    content: "";
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    margin-right: 12px;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="%2364748b"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 002 2h2a2 2 0 002-2"/></svg>');
+    background-size: contain;
+    background-repeat: no-repeat;
+    transition: var(--transition);
+}
+section[data-testid="stSidebar"] div[role="radiogroup"] > label:nth-of-type(4):hover::before {
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="%23cbd5e1"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 002 2h2a2 2 0 002-2"/></svg>');
+}
+section[data-testid="stSidebar"] div[role="radiogroup"] > label:nth-of-type(4)[data-checked="true"]::before,
+section[data-testid="stSidebar"] div[role="radiogroup"] > [aria-checked="true"] + label:nth-of-type(4)::before {
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="%23818cf8"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 002 2h2a2 2 0 002-2"/></svg>');
+}
+
+/* Vector SVG Icon - Model Explainability (Lightbulb) */
+section[data-testid="stSidebar"] div[role="radiogroup"] > label:nth-of-type(5)::before {
+    content: "";
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    margin-right: 12px;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="%2364748b"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 01-2 2 2 2 0 01-2-2v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>');
+    background-size: contain;
+    background-repeat: no-repeat;
+    transition: var(--transition);
+}
+section[data-testid="stSidebar"] div[role="radiogroup"] > label:nth-of-type(5):hover::before {
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="%23cbd5e1"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 01-2 2 2 2 0 01-2-2v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>');
+}
+section[data-testid="stSidebar"] div[role="radiogroup"] > label:nth-of-type(5)[data-checked="true"]::before,
+section[data-testid="stSidebar"] div[role="radiogroup"] > [aria-checked="true"] + label:nth-of-type(5)::before {
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="%23818cf8"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 01-2 2 2 2 0 01-2-2v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>');
+}
+
+/* ── Sidebar Branding & Elements ── */
+.sidebar-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 1.25rem 0.5rem;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+.brand-icon {
+    width: 32px;
+    height: 32px;
+    margin-bottom: 8px;
+}
+.brand-icon svg {
+    width: 100%;
+    height: 100%;
+}
+.brand-text {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.brand-name {
+    font-size: 1.2rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    color: #f8fafc !important;
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.2;
+}
+.brand-tag {
+    font-size: 0.65rem;
+    color: #64748b !important;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-top: 2px;
+}
+
+.sidebar-card {
+    background: rgba(255, 255, 255, 0.02) !important;
+    border: 1px solid rgba(255, 255, 255, 0.04) !important;
+    border-radius: 14px !important;
+    padding: 1.25rem !important;
+    margin: 1.5rem 0.5rem !important;
+    backdrop-filter: blur(10px) !important;
+    text-align: center !important;
+}
+.sidebar-card h5 {
+    color: #cbd5e1 !important;
+    font-size: 0.85rem !important;
+    font-weight: 700 !important;
+    margin-top: 0 !important;
+    margin-bottom: 1rem !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.04em !important;
+    text-align: center !important;
+}
+.card-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.meta-item {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    font-size: 0.75rem;
+}
+.meta-label {
+    color: #64748b !important;
+    font-weight: 500;
+}
+.meta-value {
+    color: #94a3b8 !important;
+    font-weight: 600;
+}
+.meta-value.accent {
+    color: #059669 !important;
+}
+
+
+
+/* ── Main Content Area ── */
+.stMainBlockContainer {
+    max-width: 1200px;
+    padding-top: 2rem !important;
+    margin: 0 auto !important; /* Center container horizontally on large screens */
+}
+
+/* ── Typography & Headings ── */
+.hero-title {
+    background: linear-gradient(135deg, #4f46e5, #7c3aed, #db2777, #ea580c, #4f46e5);
+    background-size: 300% 300%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: gradientShift 6s ease infinite;
+    font-size: 2.8rem;
+    font-weight: 900;
+    letter-spacing: -0.04em;
+    line-height: 1.1;
+    margin-bottom: 0.5rem;
+}
+.hero-subtitle {
+    color: #64748b;
+    font-size: 1.1rem;
+    font-weight: 400;
+    line-height: 1.7;
+    max-width: 650px;
+    margin-bottom: 2rem;
+}
+
+/* Section Header */
+.section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 1.25rem;
+    margin-top: 1rem;
+}
+.section-header .accent-bar {
+    width: 4px;
+    height: 24px;
+    border-radius: 4px;
+    background: linear-gradient(180deg, var(--indigo), var(--purple));
+    flex-shrink: 0;
+}
+.section-header .section-text {
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: var(--slate-800);
+    letter-spacing: -0.02em;
+}
+
+/* ── Buttons ── */
+.stButton > button {
+    background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 50%, #c084fc 100%) !important;
+    border: none !important;
+    color: #fff !important;
+    min-height: 3rem;
+    border-radius: 12px !important;
+    font-weight: 700 !important;
+    font-family: 'Poppins', sans-serif !important;
+    letter-spacing: 0.02em;
+    padding: 0.6rem 2rem !important;
+    box-shadow: 0 4px 20px rgba(79, 70, 229, 0.25), 0 2px 8px rgba(0, 0, 0, 0.05) !important;
+    transition: var(--transition) !important;
+    position: relative;
+    overflow: hidden;
+}
+.stButton > button:hover {
+    transform: translateY(-3px) scale(1.01) !important;
+    box-shadow: 0 8px 30px rgba(79, 70, 229, 0.35), 0 4px 12px rgba(0, 0, 0, 0.08) !important;
+}
+.stButton > button:active {
+    transform: translateY(0) scale(0.98) !important;
+}
+
+/* ── Metric Cards ── */
+[data-testid="stMetric"] {
+    background: rgba(255, 255, 255, 0.45) !important;
+    backdrop-filter: blur(16px) !important;
+    -webkit-backdrop-filter: blur(16px) !important;
+    border-radius: var(--radius-lg) !important;
+    padding: 1.25rem !important;
+    border: 1px solid rgba(99, 102, 241, 0.08) !important;
+    box-shadow: var(--shadow-card) !important;
+    transition: var(--transition) !important;
+    position: relative;
+    overflow: hidden;
+}
+[data-testid="stMetric"]::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--indigo), var(--purple), var(--teal));
+}
+[data-testid="stMetric"]:hover {
+    transform: translateY(-4px) !important;
+    box-shadow: var(--shadow-hover) !important;
+    border-color: rgba(99, 102, 241, 0.15) !important;
+}
+[data-testid="stMetricLabel"] {
+    font-size: 0.8rem !important;
+    font-weight: 600 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.06em !important;
+    color: var(--slate-500) !important;
+}
+[data-testid="stMetricValue"] {
+    font-size: 1.8rem !important;
+    font-weight: 800 !important;
+    background: linear-gradient(135deg, #4f46e5, #7c3aed);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* ── Bordered Containers ── */
+[data-testid="stVerticalBlockBorderWrapper"] {
+    border-radius: var(--radius-lg) !important;
+    border: 1px solid rgba(99, 102, 241, 0.08) !important;
+    background: rgba(255, 255, 255, 0.75) !important;
+    backdrop-filter: blur(20px) !important;
+    -webkit-backdrop-filter: blur(20px) !important;
+    box-shadow: var(--shadow-card) !important;
+    transition: var(--transition) !important;
+    overflow: hidden;
+}
+[data-testid="stVerticalBlockBorderWrapper"]:hover {
+    box-shadow: var(--shadow-hover) !important;
+    border-color: rgba(99, 102, 241, 0.15) !important;
+}
+
+/* ── Segmented Control Tabs ── */
+[data-baseweb="tab-list"] {
+    background-color: transparent !important;
+    gap: 8px !important;
+    border-bottom: 1px solid rgba(99, 102, 241, 0.08) !important;
+    padding-bottom: 4px !important;
+    margin-bottom: 1.5rem !important;
+}
+[data-baseweb="tab"] {
+    background-color: rgba(255, 255, 255, 0.3) !important;
+    backdrop-filter: blur(10px) !important;
+    -webkit-backdrop-filter: blur(10px) !important;
+    border: 1px solid rgba(99, 102, 241, 0.06) !important;
+    border-radius: var(--radius-md) !important;
+    padding: 0.5rem 1.5rem !important;
+    font-weight: 600 !important;
+    color: var(--slate-600) !important;
+    transition: var(--transition) !important;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02) !important;
+}
+[data-baseweb="tab"][aria-selected="true"] {
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.12), rgba(139, 92, 246, 0.08)) !important;
+    border-color: rgba(99, 102, 241, 0.35) !important;
+    color: var(--indigo) !important;
+    box-shadow: 0 4px 15px rgba(99, 102, 241, 0.06) !important;
+}
+[data-baseweb="tab"]:hover {
+    background-color: rgba(255, 255, 255, 0.6) !important;
+    color: var(--indigo) !important;
+    border-color: rgba(99, 102, 241, 0.15) !important;
+}
+
+/* ── Select Box styling ── */
+.stSelectbox label {
+    color: var(--slate-700) !important;
+    font-weight: 600 !important;
+    font-size: 0.9rem !important;
+}
+.stSelectbox [data-baseweb="select"] {
+    border-radius: 12px !important;
+    border: 1px solid rgba(99, 102, 241, 0.12) !important;
+    background-color: rgba(255, 255, 255, 0.45) !important;
+    transition: var(--transition) !important;
+}
+.stSelectbox [data-baseweb="select"]:hover {
+    border-color: rgba(99, 102, 241, 0.3) !important;
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.04) !important;
+}
+.stSelectbox [data-baseweb="select"]:focus-within {
+    border-color: var(--indigo) !important;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1) !important;
+}
+.stSelectbox * {
+    font-family: 'Poppins', sans-serif !important;
+}
+
+/* ── Data Tables & DataFrames ── */
+[data-testid="stDataFrame"],
+[data-testid="stTable"] {
+    background: rgba(255, 255, 255, 0.4) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    border-radius: var(--radius-md) !important;
+    overflow: hidden !important;
+    box-shadow: var(--shadow-card) !important;
+}
+
+/* ── Info & Alert Chips ── */
+.info-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 16px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    transition: var(--transition);
+}
+.info-chip:hover {
+    transform: translateY(-2px);
+}
+.info-chip.indigo {
+    background: rgba(99, 102, 241, 0.08);
+    color: #4f46e5;
+    border: 1px solid rgba(99, 102, 241, 0.12);
+}
+.info-chip.teal {
+    background: rgba(20, 184, 166, 0.08);
+    color: #0d9488;
+    border: 1px solid rgba(20, 184, 166, 0.12);
+}
+
+.insight-box {
+    background: rgba(255, 255, 255, 0.45);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(99, 102, 241, 0.1);
+    border-radius: var(--radius-lg);
+    padding: 1.25rem 1.5rem;
+    margin: 1.25rem 0;
+    transition: var(--transition);
+}
+.insight-box:hover {
+    border-color: rgba(99, 102, 241, 0.18);
+    box-shadow: 0 4px 20px rgba(99, 102, 241, 0.06);
+}
+.insight-box h4 {
+    color: var(--indigo);
+    font-weight: 700;
+    margin-bottom: 6px;
+    font-size: 1rem;
+    margin-top: 0;
+}
+.insight-box p {
+    color: var(--slate-600);
+    font-size: 0.92rem;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* Factor List Items */
+.factor-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 14px;
+    border-radius: var(--radius-sm);
+    background: rgba(99, 102, 241, 0.04);
+    margin-bottom: 6px;
+    font-size: 0.9rem;
+    color: var(--slate-700);
+    transition: var(--transition);
+}
+.factor-item:hover {
+    background: rgba(99, 102, 241, 0.08);
+    transform: translateX(4px);
+}
+.factor-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--indigo);
+    flex-shrink: 0;
+}
+
+/* ── Rationale Container ── */
+.rationale-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background: rgba(255, 255, 255, 0.45);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(99, 102, 241, 0.1);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    margin: 1.5rem 0;
+    box-shadow: var(--shadow-card);
+}
+.rationale-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 0.92rem;
+    color: var(--slate-700);
+    line-height: 1.5;
+}
+.rationale-item strong {
+    color: var(--slate-900);
+    font-weight: 600;
+    min-width: 120px;
+    display: inline-block;
+}
+.val-text {
+    color: var(--slate-600);
+}
+.rationale-badge {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 2px 8px;
+    border-radius: 6px;
+    flex-shrink: 0;
+    width: 90px !important;
+    text-align: center !important;
+}
+.rationale-badge.winner {
+    background: rgba(99, 102, 241, 0.08);
+    color: #4f46e5;
+    border: 1px solid rgba(99, 102, 241, 0.15);
+}
+.rationale-badge.logic {
+    background: rgba(139, 92, 246, 0.08);
+    color: #7c3aed;
+    border: 1px solid rgba(139, 92, 246, 0.15);
+}
+.rationale-badge.criteria {
+    background: rgba(20, 184, 166, 0.08);
+    color: #0d9488;
+    border: 1px solid rgba(20, 184, 166, 0.15);
+}
+
+/* Metric Explainer Grid */
+.metric-explainer {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 8px;
+}
+.metric-explainer-item {
+    padding: 12px 16px;
+    border-radius: var(--radius-sm);
+    background: rgba(255, 255, 255, 0.8);
+    border: 1px solid rgba(99, 102, 241, 0.06);
+    transition: var(--transition);
+}
+.metric-explainer-item:hover {
+    border-color: rgba(99, 102, 241, 0.15);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(99, 102, 241, 0.08);
+}
+.metric-explainer-item strong {
+    color: var(--indigo);
+    font-size: 0.85rem;
+}
+.metric-explainer-item span {
+    display: block;
+    color: var(--slate-600);
+    font-size: 0.82rem;
+    margin-top: 2px;
+}
+
+/* Alert styling overrides */
+[data-testid="stAlert"] {
+    background: rgba(255, 255, 255, 0.4) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    border-radius: var(--radius-md) !important;
+    border-left: 4px solid var(--indigo) !important;
+}
+
+/* Webkit Scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+}
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+::-webkit-scrollbar-thumb {
+    background: rgba(99, 102, 241, 0.2);
+    border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(99, 102, 241, 0.35);
+}
+
+/* Animations keyframes */
+@keyframes floatOrbs {
+    0%   { transform: translate(0, 0) rotate(0deg); }
+    50%  { transform: translate(-2%, 1%) rotate(1deg); }
+    100% { transform: translate(1%, -1%) rotate(-1deg); }
+}
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes gradientShift {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
