@@ -268,3 +268,21 @@ python -m streamlit run app/app.py
 ```
 
 Do not use `python -m run streamlit app/app.py`.
+
+
+## 📸 Project Screenshots
+
+### 1. Dashboard Overview
+The overview page presents key election statistics, constituency information, voter turnout and party-wise performance.
+
+![Dashboard Overview](screenshots/dashboard-overview.png)
+
+### 2. Winner Prediction
+The prediction module allows users to select a constituency and view the predicted winning party, forecast strength and historical election results.
+
+![Winner Prediction](screenshots/winner-prediction.png)
+
+### 3. Model Performance
+This section compares four machine learning classifiers using accuracy, precision, recall, F1-score and ROC AUC metrics.
+
+![Model Performance](screenshots/model-performance.png)
