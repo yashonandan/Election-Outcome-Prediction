@@ -25,7 +25,6 @@ This README is written as both a user guide and a project-report blueprint.
 - [SHAP interpretability](#shap-interpretability)
 - [Streamlit dashboard](#streamlit-dashboard)
 - [Artifacts and outputs](#artifacts-and-outputs)
-- [Report generation guide](#report-generation-guide)
 - [Troubleshooting](#troubleshooting)
 
 ## Project overview
